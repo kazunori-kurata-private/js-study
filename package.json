@@ -1,0 +1,24 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "Javascript学習用リポジトリ",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kazunori-kurata-private/js-study.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/kazunori-kurata-private/js-study/issues"
+  },
+  "homepage": "https://github.com/kazunori-kurata-private/js-study#readme",
+  "dependencies": {
+    "marked": "15.0"
+  }
+}
