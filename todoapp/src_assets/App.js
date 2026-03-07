@@ -193,16 +193,16 @@ export class App {
     #todoListView = new TodoListView();
     #todoListModel = new TodoListModel([]);
 
-    formElement;
-    formInputElement;
-    todoCountElement;
-    todoListContainerElement;
+    #formElement;
+    #formInputElement;
+    #todoCountElement;
+    #todoListContainerElement;
     // 紐づけするHTML要素を引数として受け取る
     constructor({ formElement, formInputElement, todoListContainerElement, todoCountElement }) {
-        this.formElement = formElement;
-        this.formInputElement = formInputElement;
-        this.todoCountElement = todoCountElement;
-        this.todoListContainerElement = todoListContainerElement;
+        this.#formElement = formElement;
+        this.#formInputElement = formInputElement;
+        this.#todoCountElement = todoCountElement;
+        this.#todoListContainerElement = todoListContainerElement;
     }
 
     /**
@@ -236,7 +236,7 @@ export class App {
      */
     #handleSubmit = (event) => {
         event.preventDefault();
-        const inputElement = this.formInputElement;
+        const inputElement = this.#formInputElement;
         this.#handleAdd(inputElement.value);
         inputElement.value = "";
     };
@@ -245,8 +245,6 @@ export class App {
      * TodoListViewが変更した時に呼ばれるリスナー関数
      */
     #handleChange = () => {
-        const todoCountElement = this.todoCountElement;
-        const todoListContainerElement = this.todoListContainerElement;
         const todoItems = this.#todoListModel.getTodoItems();
         const todoListElement = this.#todoListView.createElement(todoItems, {
             // Appに定義したリスナー関数を呼び出す
@@ -257,8 +255,8 @@ export class App {
                 this.#handleDelete({ id });
             }
         });
-        render(todoListElement, todoListContainerElement);
-        todoCountElement.textContent = `Todoアイテム数: ${this.#todoListModel.getTotalCount()}`;
+        render(todoListElement, this.#todoListContainerElement);
+        this.#todoCountElement.textContent = `Todoアイテム数: ${this.#todoListModel.getTotalCount()}`;
     };
 
     /**
@@ -266,7 +264,7 @@ export class App {
      */
     mount() {
         this.#todoListModel.onChange(this.#handleChange);
-        this.formElement.addEventListener("submit", this.#handleSubmit);
+        this.#formElement.addEventListener("submit", this.#handleSubmit);
     }
 
     /**
@@ -274,6 +272,6 @@ export class App {
      */
     unmount() {
         this.#todoListModel.offChange(this.#handleChange);
-        this.formElement.removeEventListener("submit", this.#handleSubmit);
+        this.#formElement.removeEventListener("submit", this.#handleSubmit);
     }
 }

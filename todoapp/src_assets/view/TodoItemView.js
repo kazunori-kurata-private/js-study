@@ -8,7 +8,7 @@ export class TodoItemView {
      * @param {function({id:number})} onDeleteTodo 削除ボタンのクリックイベントリスナー
      * @returns {Element}
      */
-    createElement(todoItem, { onUpdateTodo, onDeleteTodo }) {
+    static createElement(todoItem, { onUpdateTodo, onDeleteTodo }) {
         const todoItemElement = todoItem.completed
             ? element`<li><input type="checkbox" class="checkbox" checked>
                                     <s>${todoItem.title}</s>

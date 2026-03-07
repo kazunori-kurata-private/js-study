@@ -1,7 +1,6 @@
-// ユニークなIDを管理する変数
-let todoIdx = 0;
-
 export class TodoItemModel {
+    static #nextId = 0;
+
     /** @type {number} TodoアイテムのID */
     id;
     /** @type {string} Todoアイテムのタイトル */
@@ -14,7 +13,7 @@ export class TodoItemModel {
      */
     constructor({ title, completed }) {
         // idは連番となり、それぞれのインスタンス毎に異なるものとする
-        this.id = todoIdx++;
+        this.id = TodoItemModel.#nextId++;
         this.title = title;
         this.completed = completed;
     }
