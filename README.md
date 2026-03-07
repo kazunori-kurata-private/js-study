@@ -23,6 +23,8 @@ source ~/.bashrc
 # 以降、次のエイリアスが使用可能
 # dnode: nodeのエイリアス
 # dnpm: npmのエイリアス
+
+dnpm install
 ```
 
 ## CLIアプリ確認コマンド
