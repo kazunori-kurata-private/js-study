@@ -41,10 +41,6 @@ export class EventEmitter {
         if (!listenerSet) {
             return;
         }
-        listenerSet.forEach(ownListener => {
-            if (ownListener === listener) {
-                listenerSet.delete(listener);
-            }
-        });
+        listenerSet.delete(listener);
     }
 }

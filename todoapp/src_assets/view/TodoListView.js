@@ -13,8 +13,7 @@ export class TodoListView {
         const todoListElement = element`<ul></ul>`;
         // 各TodoItemモデルに対応したHTML要素を作成し、リスト要素へ追加する
         todoItems.forEach(todoItem => {
-            const todoItemView = new TodoItemView();
-            const todoItemElement = todoItemView.createElement(todoItem, {
+            const todoItemElement = TodoItemView.createElement(todoItem, {
                 onDeleteTodo,
                 onUpdateTodo
             });

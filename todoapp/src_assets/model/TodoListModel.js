@@ -23,7 +23,7 @@ export class TodoListModel extends EventEmitter {
      * @returns {TodoItemModel[]}
      */
     getTodoItems() {
-        return this.#items;
+        return [...this.#items];
     }
 
     /**

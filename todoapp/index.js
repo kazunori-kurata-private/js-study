@@ -18,9 +18,7 @@ const app = new App({
     todoCountElement,
     todoListContainerElement
 });
-window.addEventListener("load", () => {
-    app.mount();
-});
-window.addEventListener("unload", () => {
+app.mount();
+window.addEventListener("pagehide", () => {
     app.unmount();
 });
