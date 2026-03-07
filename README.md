@@ -5,6 +5,7 @@ Javascript学習用リポジトリ
 # 目的
 - サンプルアプリケーションの保存
   - CLIアプリ
+  - ToDoアプリ
 - サンプルアプリケーションのカスタマイズによるJavascript学習
 
 # 環境
@@ -35,6 +36,13 @@ dnode nodecli/main.js --gfm nodecli/sample/sample.md
 # ユニットテスト
 dnpm test
 ```
+
+## TODOアプリ確認用
+```bash
+cd todoapp/
+dnpx --yes @js-primer/local-server
+```
+その後、<http://localhost:3000> にアクセスし、挙動を確認する。
 
 # 参考
 
